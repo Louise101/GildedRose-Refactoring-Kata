@@ -81,3 +81,12 @@ def test_backstagepass_quality_0_sellin_0():
     assert items[0].quality == 0
 
 
+def test_conjured_item_degrades_twice_as_fast():
+    items = [Item("Conjured item", 10, 20)]
+
+    GildedRose(items).update_quality()
+
+    assert items[0].sell_in == 9
+    assert items[0].quality == 18
+
+
